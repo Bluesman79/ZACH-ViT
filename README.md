@@ -49,6 +49,7 @@ ZACH-ViT is a compact Vision Transformer designed to study when removing positio
 - **learning rate = 1e-4**
 
 ### Datasets
+
 - BloodMNIST
 - PathMNIST
 - BreastMNIST
@@ -69,3 +70,48 @@ python -m venv venv
 source venv/bin/activate   # On Windows: venv\Scripts\activate
 
 pip install -e .
+```
+
+---
+
+## Repository structure
+
+- `zachvit/` — core model code
+- `scripts/` — training and evaluation scripts
+- `requirements.txt` — dependencies
+- `pyproject.toml` / `setup.py` — installation metadata
+- `environment_report.txt` — experiment environment snapshot
+
+---
+
+## Citation
+
+If you use this repository, please cite:
+
+```bibtex
+@article{angelakis2026zachvit,
+  title   = {ZACH-ViT: Regime-Dependent Inductive Bias in Compact Vision Transformers for Medical Imaging},
+  author  = {Angelakis, Athanasios},
+  journal = {arXiv preprint arXiv:2602.17929},
+  year    = {2026}
+}
+```
+
+---
+
+## Legacy exploratory pipeline
+
+This repository also preserves the earlier exploratory ZACH-ViT pipeline for lung ultrasound and ShuffleStrides Data Augmentation (SSDA).
+
+- **Legacy manuscript:** [arXiv:2510.17650](https://arxiv.org/abs/2510.17650)
+- **Legacy documentation:** [LEGACY_LUS_SSDA.md](LEGACY_LUS_SSDA.md)
+
+The current canonical validated version of ZACH-ViT is the MedMNIST study in **arXiv:2602.17929**.
+
+---
+
+## License
+
+Apache-2.0
+
+---
