@@ -1,0 +1,198 @@
+diff --git a/README.md b/README.md
+index be9110c..e3c84d3 100644
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,30 @@
+-[![PyPI version](https://img.shields.io/pypi/v/zachvit.svg)](https://pypi.org/project/zachvit/)
+-
+ # ZACH-ViT and hZACH-ViT for PyTorch
+ 
+-ZACH-ViT is a compact vision transformer that uses global average pooling over patch representations. It omits positional embeddings and the class token. The hZACH-ViT family pairs the same backbone with a Poincaré, Klein or spherical prototype classifier.
++ZACH-ViT is a compact vision transformer that averages patch representations without positional embeddings or a class token. hZACH-ViT uses the same backbone and lets you choose the geometry and curvature of the prototype classifier.
++
++## Research papers
++
++### hZACH-ViT · NeurReps at NeurIPS 2026
++
++**[Curvature Under Attack in hZACH-ViT: Gauge Symmetry, Boundary Saturation, and Adversarial Failure](https://arxiv.org/abs/2610.00680)**
++
++Athanasios Angelakis and Marta Gomez-Barrero
++
++[Symmetry and Geometry in Neural Representations](https://neurreps.org/), NeurIPS 2026, Sydney, 11 December 2026
++
++The study examines how changing curvature affects clean classification and adversarial robustness. It traces the behaviour of the Poincaré head to feature clipping near the boundary and uses the spherical head to isolate the effect of scale.
++
++[arXiv:2610.00680](https://arxiv.org/abs/2610.00680) · [Full paper (PDF)](https://arxiv.org/pdf/2610.00680) · [NeurIPS workshop page](https://neurips.cc/virtual/2026/loc/sydney/workshop/137485)
++
++### ZACH-ViT · Architecture and MedMNIST study
++
++**[ZACH-ViT: Regime-Dependent Inductive Bias in Compact Vision Transformers for Medical Imaging](https://arxiv.org/abs/2602.17929)**
+ 
+-The PyTorch models use the definitions from the NeurReps 2026 experiments. For eight classes, the linear model has 248,712 trainable parameters and the fixed-curvature prototype models have 248,705. Models initialise with fresh weights.
++Athanasios Angelakis
++
++The study asks when removing positional information helps medical image classification. It compares ZACH-ViT with models trained from scratch and models pretrained on ImageNet across seven MedMNIST datasets.
++
++[arXiv:2602.17929](https://arxiv.org/abs/2602.17929) · [Full paper (PDF)](https://arxiv.org/pdf/2602.17929)
+ 
+ ## Installation
+ 
+@@ -14,10 +34,10 @@ Python 3.10 or later is required. An existing compatible PyTorch installation ca
+ python -m pip install --upgrade zachvit
+ ```
+ 
+-For the original ultrasound tools and TensorFlow training pipeline, install the optional dependencies with `python -m pip install "zachvit[legacy]"`.
+-
+ ## Models
+ 
++The models initialise with fresh weights. For eight classes, the linear classifier and its backbone have 248,712 trainable parameters in total. Each fixed-curvature prototype model has 248,705.
++
+ ```python
+ import torch
+ from zachvit import create_model
+@@ -64,50 +84,9 @@ Use `from zachvit import load_checkpoint` and `load_checkpoint(model, "weights.p
+ 
+ Run `python -m unittest discover -s tests -v` from the source directory after installation. The hardware CUDA test runs when a CUDA device is available.
+ 
+-## MedMNIST study
+-
+-- Compact ViT with **~0.25M parameters**
+-- No positional embeddings and no `[CLS]` token
+-- Evaluation across **7 MedMNIST datasets**
+-- Comparison against scratch-trained and ImageNet-pretrained baselines
+-- Analysis of:
+-  - regime spectrum
+-  - parameter efficiency
+-  - generalization gap
+-  - inference efficiency
+-  - hyperparameter sensitivity
+-  - component ablation
+-  - pooling ablation
+-
+----
+-
+-## Main paper
+-
+-- **Primary manuscript:** [arXiv:2602.17929](https://arxiv.org/abs/2602.17929)
+-- **Repository:** this codebase
+-
+----
++## MedMNIST reference protocol
+ 
+-## MedMNIST experimental protocol
+-
+-- **50 training samples per class**
+-- **5 seeds:** `3, 5, 7, 11, 13`
+-- **23 epochs**
+-- **batch size = 16**
+-- **Adam**
+-- **learning rate = 1e-4**
+-
+-### Datasets
+-
+-- BloodMNIST
+-- PathMNIST
+-- BreastMNIST
+-- PneumoniaMNIST
+-- DermaMNIST
+-- OCTMNIST
+-- OrganAMNIST
+-
+----
++The ZACH-ViT study used BloodMNIST, PathMNIST, BreastMNIST, PneumoniaMNIST, DermaMNIST, OCTMNIST and OrganAMNIST. Each run used 50 training examples per class, 23 epochs, batches of 16 and Adam with a learning rate of 0.0001. The five seeds were 3, 5, 7, 11 and 13.
+ 
+ ## Development installation
+ 
+@@ -121,48 +100,31 @@ source venv/bin/activate   # On Windows: venv\Scripts\activate
+ pip install -e .
+ ```
+ 
+----
+-
+-## Repository structure
+-
+-- `zachvit/` — core model code
+-- `scripts/` — training and evaluation scripts
+-- `requirements.txt` — dependencies
+-- `pyproject.toml` / `setup.py` — installation metadata
+-- `environment_report.txt` — experiment environment snapshot
+-
+----
+-
+-## Citation
+-
+-For the geometric variants, cite Athanasios Angelakis and Marta Gomez-Barrero, [Curvature Under Attack in hZACH-ViT: Gauge Symmetry, Boundary Saturation, and Adversarial Failure](https://arxiv.org/abs/2610.00680), NeurReps at NeurIPS 2026.
++## How to cite
+ 
+-For the ZACH-ViT MedMNIST study, cite the following paper.
++For research using the geometric heads, cite the hZACH-ViT paper. For the backbone and MedMNIST protocol, cite the ZACH-ViT paper.
+ 
+ ```bibtex
++@misc{angelakis2026hzachvit,
++  title         = {Curvature Under Attack in {hZACH-ViT}: Gauge Symmetry, Boundary Saturation, and Adversarial Failure},
++  author        = {Angelakis, Athanasios and Gomez-Barrero, Marta},
++  year          = {2026},
++  note          = {NeurReps Workshop, NeurIPS 2026},
++  eprint        = {2610.00680},
++  archivePrefix = {arXiv},
++  url           = {https://arxiv.org/abs/2610.00680}
++}
++
+ @article{angelakis2026zachvit,
+-  title   = {ZACH-ViT: Regime-Dependent Inductive Bias in Compact Vision Transformers for Medical Imaging},
++  title   = {{ZACH-ViT}: Regime-Dependent Inductive Bias in Compact Vision Transformers for Medical Imaging},
+   author  = {Angelakis, Athanasios},
+   journal = {arXiv preprint arXiv:2602.17929},
+-  year    = {2026}
++  year    = {2026},
++  url     = {https://arxiv.org/abs/2602.17929}
+ }
+ ```
+ 
+----
+-
+-## Legacy exploratory pipeline
+-
+-This repository also preserves the earlier exploratory ZACH-ViT pipeline for lung ultrasound and ShuffleStrides Data Augmentation (SSDA).
+-
+-- **Legacy manuscript:** [arXiv:2510.17650](https://arxiv.org/abs/2510.17650)
+-- **Legacy documentation:** [LEGACY_LUS_SSDA.md](https://github.com/Bluesman79/ZACH-ViT/blob/main/LEGACY_LUS_SSDA.md)
+-
+-The MedMNIST protocol is reported in [arXiv:2602.17929](https://arxiv.org/abs/2602.17929).
+-
+----
+-
+-## License
+-
+-Apache-2.0
++## Additional resources
+ 
+----
++- [Original lung ultrasound pipeline](https://github.com/Bluesman79/ZACH-ViT/blob/main/LEGACY_LUS_SSDA.md) · Optional installation with `python -m pip install "zachvit[legacy]"`.
++- [Apache 2.0 licence](https://github.com/Bluesman79/ZACH-ViT/blob/main/LICENSE)
+diff --git a/pyproject.toml b/pyproject.toml
+index fcbb73b..ca9462c 100644
+--- a/pyproject.toml
++++ b/pyproject.toml
+@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
+ [project]
+ name = "zachvit"
+ dynamic = ["version"]
+-description = "Compact ZACH-ViT and hZACH-ViT models for PyTorch with linear and geometric prototype classifiers"
++description = "ZACH-ViT and hZACH-ViT for PyTorch, including the geometric classifiers studied at NeurReps, NeurIPS 2026"
+ readme = "README.md"
+ requires-python = ">=3.10"
+ license = "Apache-2.0"
+diff --git a/zachvit/__init__.py b/zachvit/__init__.py
+index 6c6605c..b3bc9d5 100644
+--- a/zachvit/__init__.py
++++ b/zachvit/__init__.py
+@@ -11,7 +11,7 @@ from .models import (
+     load_checkpoint,
+ )
+ 
+-__version__ = "2.0.0"
++__version__ = "2.0.1"
+ __author__ = "Athanasios Angelakis"
+ __email__ = "ath.angelakis@gmail.com"
+ __license__ = "Apache 2.0"

@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zachvit"
+dynamic = ["version"]
+description = "ZACH-ViT and hZACH-ViT for PyTorch, including the geometric classifiers studied at NeurReps, NeurIPS 2026"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{name = "Athanasios Angelakis", email = "angelakis.athanasios@gmail.com"}]
+dependencies = ["torch>=2.0"]
+keywords = ["vision transformer", "PyTorch", "medical imaging", "geometric deep learning", "computer vision"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: OS Independent",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Intended Audience :: Science/Research",
+]
+
+[project.optional-dependencies]
+legacy = [
+    "tensorflow==2.19.0", "keras>=3.5,<4", "numpy>=1.26,<2.2",
+    "pandas>=2.2,<3", "matplotlib>=3.8,<4", "pydicom>=3,<4",
+    "scikit-image>=0.23,<1", "Pillow>=10", "scikit-learn>=1.4,<2",
+    "ipython>=8", "medmnist==3.0.2",
+]
+
+[project.urls]
+Repository = "https://github.com/Bluesman79/ZACH-ViT"
+Issues = "https://github.com/Bluesman79/ZACH-ViT/issues"
+"ZACH-ViT" = "https://arxiv.org/abs/2602.17929"
+"hZACH-ViT" = "https://arxiv.org/abs/2610.00680"
+
+[project.scripts]
+zachvit-preprocess = "scripts.preprocess_cli:main"
+zachvit-train = "scripts.train_zachvit_cli:main"
+
+[tool.setuptools]
+packages = ["zachvit", "scripts"]
+
+[tool.setuptools.dynamic]
+version = {attr = "zachvit.__version__"}
