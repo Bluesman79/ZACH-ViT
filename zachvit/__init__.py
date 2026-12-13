@@ -11,7 +11,7 @@ from .models import (
     load_checkpoint,
 )
 
-__version__ = "2.0.0"
+__version__ = "2.0.1"
 __author__ = "Athanasios Angelakis"
 __email__ = "ath.angelakis@gmail.com"
 __license__ = "Apache 2.0"

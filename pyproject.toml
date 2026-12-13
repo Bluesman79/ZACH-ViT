@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "zachvit"
 dynamic = ["version"]
-description = "Compact ZACH-ViT and hZACH-ViT models for PyTorch with linear and geometric prototype classifiers"
+description = "ZACH-ViT and hZACH-ViT for PyTorch, including the geometric classifiers studied at NeurReps, NeurIPS 2026"
 readme = "README.md"
 requires-python = ">=3.10"
 license = "Apache-2.0"
