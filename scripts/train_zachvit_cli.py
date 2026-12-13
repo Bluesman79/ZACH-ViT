@@ -8,7 +8,6 @@
 # ================================================================
 
 import argparse
-from zachvit.zachvit_model_utils import run_zach_vit_time
 
 
 def main():
@@ -37,6 +36,10 @@ def main():
     )
 
     args = parser.parse_args()
+    try:
+        from zachvit.zachvit_model_utils import run_zach_vit_time
+    except ModuleNotFoundError as exc:
+        parser.error(f"{exc}. Install the legacy tools with python -m pip install 'zachvit[legacy]'")
 
     print("🚀 Starting ZACH-ViT training...")
     print(f"Base directory: {args.base_dir}")

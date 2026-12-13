@@ -95,7 +95,7 @@ cd ZACH-ViT
 python -m venv venv
 source venv/bin/activate   # On Windows: venv\Scripts\activate
 
-pip install -e .
+python -m pip install -e '.[legacy]'
 ```
 
 Verify installation:

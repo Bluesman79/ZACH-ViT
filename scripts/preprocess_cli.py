@@ -17,15 +17,18 @@ import os
 import time
 
 from zachvit import constants as C
-from zachvit.preprocessing_utils import (
-    process_dicom,
-    construct_vis_for_patient,
-    create_permuted_vis,
-    create_permuted_vis_with_frame_shuffling
-)
 
 def run_full_preprocessing_pipeline():
     """Run the complete 4-stage preprocessing pipeline."""
+    try:
+        from zachvit.preprocessing_utils import (
+            process_dicom,
+            construct_vis_for_patient,
+            create_permuted_vis,
+            create_permuted_vis_with_frame_shuffling,
+        )
+    except ModuleNotFoundError as exc:
+        raise SystemExit(f"{exc}. Install the legacy tools with python -m pip install 'zachvit[legacy]'") from exc
     print(f"🚀 Starting ZACH-ViT preprocessing for patients {C.PATIENT_RANGE}...\n")
     total_start = time.time()
 
